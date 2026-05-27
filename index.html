@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propuesta Comercial MilenioTres — Diseño Digital, Marketing en Meta, Producción Audiovisual</title>
+    <meta name="description" content="Tres paquetes profesionales de diseño gráfico, marketing digital y producción audiovisual. Desde Q.2,400/mes. Agendar reunión ahora.">
+    <!-- EmailJS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/index.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --azul: #0E1F8C;
+            --amarillo: #F2B800;
+            --rojo: #CC0000;
+            --negro: #1A1A1A;
+            --gris-m: #555555;
+            --gris-p: #A8A8A8;
+            --gris-l: #DDDDDD;
+            --fondo: #f7f7f5;
+            --blanco: #ffffff;
+            --verde: #28a745;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+            color: var(--gris-m);
+            line-height: 1.6;
+            background: var(--blanco);
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        img { max-width: 100%; height: auto; display: block; }
+        a { color: var(--azul); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+
+        /* ═══ HEADER ═══ */
+        header {
+            background: var(--blanco);
+            border-bottom: 3px solid var(--amarillo);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .logo-group {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-group img {
+            height: 45px;
+            width: auto;
+        }
+
+        .divider {
+            width: 1px;
+            height: 45px;
+            background: var(--gris-l);
+        }
+
+        .logo-uko {
+            background: var(--blanco);
+            padding: 4px 8px;
+            border-radius: 3px;
+        }
+
+        .logo-uko img {
+            height: 35px;
+            width: auto;
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        nav a {
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        nav a:hover {
+            color: var(--rojo);
+            text-decoration: none;
+        }
+
+        .cta-header {
+            background: var(--azul);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .cta-header:hover {
+            background: var(--rojo);
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            nav { display: none; }
+            .cta-header { padding: 8px 14px; font-size: 12px; }
+        }
+
+        /* ═══ HERO ═══ */
+        .hero {
+            background: linear-gradient(135deg, #f0f4ff 0%, #fff8e0 100%);
+            padding: 80px 20px;
+            text-align: center;
+            border-bottom: 8px solid;
+            border-image: linear-gradient(90deg, var(--azul) 0%, var(--amarillo) 50%, var(--rojo) 100%) 1;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            color: var(--negro);
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .hero .tagline {
+            font-size: 16px;
+            color: var(--gris-p);
+            font-style: italic;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 16px;
+            color: var(--gris-m);
+            max-width: 600px;
+            margin: 0 auto 30px;
+            line-height: 1.7;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--azul);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--rojo);
+            text-decoration: none;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--azul);
+            border: 2px solid var(--azul);
+        }
+
+        .btn-secondary:hover {
+            background: var(--azul);
+            color: white;
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            .hero { padding: 50px 20px; }
+            .hero h1 { font-size: 32px; }
+            .hero p { font-size: 14px; }
+        }
+
+        /* ═══ SECCIÓN PAQUETES ═══ */
+        .section {
+            padding: 80px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 40px;
+            color: var(--negro);
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .section-title p {
+            font-size: 16px;
+            color: var(--gris-m);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .paquetes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .paquete {
+            background: white;
+            border: 1px solid var(--gris-l);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .paquete:hover {
+            box-shadow: 0 16px 48px rgba(14, 31, 140, 0.12);
+            transform: translateY(-4px);
+        }
+
+        .paquete.inicial .paquete-head {
+            background: var(--amarillo);
+            position: relative;
+        }
+
+
+        .paquete-head {
+            background: var(--azul);
+            color: white;
+            padding: 32px 24px;
+            text-align: center;
+        }
+
+        .paquete.destacado .paquete-head {
+            background: var(--rojo);
+            position: relative;
+        }
+
+        .paquete.full .paquete-head {
+            background: var(--negro);
+            position: relative;
+        }
+
+        .badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--amarillo);
+            color: var(--negro);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .paquete-head h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .paquete-price {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .paquete-hours {
+            font-size: 13px;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        .paquete-body {
+            padding: 28px 24px;
+            flex: 1;
+        }
+
+        .paquete-desc {
+            font-size: 14px;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .paquete-features {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .paquete-features li {
+            padding: 8px 0;
+            padding-left: 24px;
+            position: relative;
+            font-size: 14px;
+            line-height: 1.5;
+            color: var(--gris-m);
+        }
+
+        .paquete-features li:before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: var(--azul);
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .paquete-cta {
+            margin-top: auto;
+            padding-top: 20px;
+            border-top: 1px solid var(--gris-l);
+        }
+
+        .btn-paquete {
+            width: 100%;
+            padding: 12px 20px;
+            background: var(--azul);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+
+        .paquete.inicial .btn-paquete {
+            background: var(--amarillo);
+            
+        }
+
+        .paquete.destacado .btn-paquete {
+            background: var(--rojo);
+        }
+        .paquete.full .btn-paquete {
+            background: var(--negro);
+        }
+
+        .btn-paquete:hover {
+            opacity: 0.9;
+            transform: scale(1.02);
+        }
+
+        /* ═══ COMPARATIVA ═══ */
+        .comparativa-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .comparativa-table th {
+            background: var(--negro);
+            color: white;
+            padding: 16px 20px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .comparativa-table th:nth-child(2),
+        .comparativa-table th:nth-child(3),
+        .comparativa-table th:nth-child(4) {
+            text-align: center;
+        }
+
+        .comparativa-table td {
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--gris-l);
+            font-size: 13px;
+        }
+
+        .comparativa-table tr:nth-child(even) {
+            background: var(--fondo);
+        }
+
+        .comparativa-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .check {
+            text-align: center;
+            color: var(--azul);
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .uncheck {
+            text-align: center;
+            color: var(--gris-l);
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        @media (max-width: 768px) {
+            .section { padding: 50px 20px; }
+            .section-title h2 { font-size: 28px; }
+            .comparativa-table { font-size: 12px; }
+            .comparativa-table td, .comparativa-table th { padding: 10px 12px; }
+        }
+
+        /* ═══ MODAL ═══ */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: auto;
+            padding: 0;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 550px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideIn 0.3s ease;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, var(--azul) 0%, var(--rojo) 100%);
+            color: white;
+            padding: 28px 24px;
+            border-radius: 12px 12px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .modal-close {
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            transform: scale(1.2);
+        }
+
+        .modal-body {
+            padding: 28px 24px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--negro);
+            font-size: 13px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 12px 14px;
+            border: 1px solid var(--gris-l);
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 13px;
+            transition: all 0.3s;
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--azul);
+            box-shadow: 0 0 0 3px rgba(14, 31, 140, 0.1);
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+        }
+
+        .form-error {
+            color: #dc3545;
+            font-size: 12px;
+            margin-top: 4px;
+            display: none;
+        }
+
+        .form-error.active {
+            display: block;
+        }
+
+        .form-group input.error,
+        .form-group select.error,
+        .form-group textarea.error {
+            border-color: #dc3545;
+            background-color: rgba(220, 53, 69, 0.05);
+        }
+
+        /* Estilos cuando paquete está pre-seleccionado */
+        #paquete.preselected {
+            border: 2px solid var(--verde);
+            background-color: rgba(40, 167, 69, 0.05);
+            font-weight: 600;
+            color: var(--verde);
+        }
+
+        .paquete-selected-indicator {
+            display: none;
+            font-size: 12px;
+            color: var(--verde);
+            font-weight: 700;
+            margin-top: 8px;
+            padding: 8px 12px;
+            background-color: rgba(40, 167, 69, 0.1);
+            border-radius: 4px;
+            border-left: 3px solid var(--verde);
+        }
+
+        .paquete-selected-indicator.active {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 14px 20px;
+            background: var(--azul);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 12px;
+        }
+
+        .form-submit:hover {
+            background: var(--rojo);
+            transform: scale(1.02);
+        }
+
+        .form-submit:disabled {
+            background: var(--gris-m);
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .form-loading {
+            display: none;
+            text-align: center;
+            font-size: 14px;
+            color: var(--azul);
+            font-weight: 600;
+        }
+
+        .spinner {
+            border: 3px solid var(--gris-l);
+            border-top: 3px solid var(--azul);
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .form-success {
+            display: none;
+            background: #d4edda;
+            color: #155724;
+            padding: 16px;
+            border-radius: 6px;
+            border: 1px solid #c3e6cb;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+
+        .form-success.active {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+
+        .success-message {
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .success-detail {
+            font-size: 12px;
+            color: #0c5460;
+        }
+
+        /* ═══ FOOTER ═══ */
+        footer {
+            background: var(--negro);
+            color: var(--gris-p);
+            padding: 40px 20px;
+            text-align: center;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        footer a {
+            color: var(--amarillo);
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        .footer-divider {
+            margin: 20px 0;
+            padding: 20px 0;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-group">
+                    <img src="https://i.ibb.co/Lhctn5Yz/LOGO-M3-Prod.png" alt="MilenioTres Producciones">
+                    <div class="divider"></div>
+                    <div class="logo-uko">
+                        <img src="https://i.ibb.co/Q70Mt6td/LOGO-UKO5.png" alt="UKO5 Laboratorio Creativo"> Laboratorio Creativo </img>
+                    </div>
+                </div>
+                <nav>
+                    <a href="#paquetes">Paquetes</a>
+                    <a href="#comparativa">Comparativa</a>
+                    <a class="openModalBtn" onclick="openModal()">Contacto</a>
+                    <a class="cta-header openModalBtn" onclick="openModal()">Agendar reunión</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container">
+            <div class="tagline">arte &nbsp; digital &nbsp; audiovisual</div>
+            <h1>Propuesta Comercial de Servicios</h1>
+            <p>Diseño gráfico digital, marketing en Meta y producción audiovisual.<br>Tres paquetes diseñados para empresas que buscan resultados medibles.</p>
+            <div class="hero-cta">
+                <a href="#paquetes" class="btn btn-primary">Ver paquetes</a>
+                <a onclick="openModal()" class="btn btn-secondary" style="cursor: pointer;">Agendar reunión</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAQUETES -->
+    <section class="section" id="paquetes">
+        <div class="container">
+            <div class="section-title">
+                <h2>Tres paquetes de servicio</h2>
+                <p>Cada uno diseñado para un nivel distinto de presencia digital, con entregas claras y soporte continuo.</p>
+            </div>
+
+            <div class="paquetes-grid">
+                <!-- Paquete 1: IMPULSO DIGITAL (Q.2,400) -->
+                <div class="paquete inicial" style="border: 2px solid var(--amarillo);">
+                    <div class="badge">⭐ MÁS POPULAR</div><div class="paquete-head">
+                        <h3>Impulso Digital</h3>
+                        <div class="paquete-price">Q. 2,400</div>
+                        <div class="paquete-hours">24 horas mensuales</div>
+                    </div>
+                    <div class="paquete-body">
+                        <p class="paquete-desc">Presencia Digital Básica + Campañas Meta Ads + Diseño Gráfico + Soporte WhatsApp. Ideal para pymes que inician su crecimiento.</p>
+                        <ul class="paquete-features">
+                            <li>Estrategia Digital Básica</li>
+                            <li>Campañas Meta Ads</li>
+                            <li>Diseño Gráfico Profesional</li>
+                            <li>Soporte por WhatsApp</li>
+                            <li>Reportes básicos</li>
+                        </ul>
+                        <div class="paquete-cta">
+                            <button onclick="openModalWithPackage('Impulso Digital', 'Q.2,400/mes')" class="btn-paquete inicial">Seleccionar paquete</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Paquete 2: SOCIAL PRO (Q.3,600) - DESTACADO -->
+                <div class="paquete destacado" style="border: 2px solid var(--rojo);">
+                    <div class="badge">⭐ MÁS POPULAR</div>
+                    <div class="paquete-head">
+                        <h3>Social Pro</h3>
+                        <div class="paquete-price">Q. 3,600</div>
+                        <div class="paquete-hours">Crecimiento Acelerado</div>
+                    </div>
+                    <div class="paquete-body">
+                        <p class="paquete-desc">Funnel Comercial Completo + Agentes iA + Automatización + Reportes Avanzados. Máximo alcance con menos inversión en medios.</p>
+                        <ul class="paquete-features">
+                            <li>Funnel Comercial Completo</li>
+                            <li>Todo lo de Impulso Digital</li>
+                            <li>Agentes iA de Marketing</li>
+                            <li>Automatización de Seguimiento</li>
+                            <li>Reportes + Análisis Avanzado</li>
+                        </ul>
+                        <p style="font-size: 12px; color: var(--gris-p); margin-top: 12px;"><strong>Mejor relación precio-beneficio</strong> para conversiones y automatización.</p>
+                        <div class="paquete-cta">
+                            <button onclick="openModalWithPackage('Social Pro', 'Q.3,600/mes')" class="btn-paquete">Seleccionar paquete</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Paquete 3: BRAND FULL (Q.4,800) -->
+                <div class="paquete" style="border: 2px solid var(--azul);">
+                    <div class="paquete-head">
+                        <h3>Brand Full</h3>
+                        <div class="paquete-price">Q. 4,800</div>
+                        <div class="paquete-hours">Dominio de Mercado</div>
+                    </div>
+                    <div class="paquete-body">
+                        <p class="paquete-desc">Todo Social Pro + Producción Audiovisual Pro + Estrategia Omnicanal + Gerente Dedicado. Para empresas que buscan liderazgo en su industria.</p>
+                        <ul class="paquete-features">
+                            <li>Todo lo de Social Pro</li>
+                            <li>Producción Audiovisual Pro</li>
+                            <li>Estrategia Omnicanal Completa</li>
+                            <li>Auditorías y Optimización iA Continua</li>
+                            <li>Gerente de Cuentas Dedicado</li>
+                        </ul>
+                        <div class="paquete-cta">
+                            <button onclick="openModalWithPackage('Brand Full', 'Q.4,800/mes')" class="btn-paquete">Seleccionar paquete</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Paquete 4: MARKETING ACTIVO (Q.5,600) -->
+                <div class="paquete" style="border: 2px solid var(--azul);">
+                    <div class="paquete-head">
+                        <h3>Marketing Activo</h3>
+                        <div class="paquete-price">Q. 5,600</div>
+                        <div class="paquete-hours">56 horas mensuales</div>
+                    </div>
+                    <div class="paquete-body">
+                        <p class="paquete-desc">Marketing Potenciado + Gestión Redes Sociales + Estrategia de Contenido + Fotografía. Para empresas que buscan potenciar su presencia.</p>
+                        <ul class="paquete-features">
+                            <li>Todo lo de Impulso Digital</li>
+                            <li>Gestión de Redes Sociales</li>
+                            <li>Estrategia de Contenido Mensual</li>
+                            <li>Fotografía Profesional</li>
+                            <li>Análisis Mensual Detallado</li>
+                        </ul>
+                        <div class="paquete-cta">
+                            <button onclick="openModalWithPackage('Marketing Activo', 'Q.5,600/mes')" class="btn-paquete">Seleccionar paquete</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Paquete 5: PRODUCCIÓN COMPLETA (Q.9,600) -->
+                <div class="paquete full" style="border: 2px solid var(--negro);">
+                    <div class="paquete-head">
+                        <h3>Producción Completa</h3>
+                        <div class="paquete-price">Q. 9,600</div>
+                        <div class="paquete-hours">96 horas mensuales</div>
+                    </div>
+                    <div class="paquete-body">
+                        <p class="paquete-desc">Multimedia Integrada: Todo Marketing Activo + Producción de Video Pro + Edición Completa + Optimización iA. Para impacto audiovisual total.</p>
+                        <ul class="paquete-features">
+                            <li>Todo lo de Marketing Activo</li>
+                            <li>Producción de Video Profesional</li>
+                            <li>Edición y Post-Producción Completa</li>
+                            <li>Optimización de Conversión iA</li>
+                            <li>Gestión de Audiencias Avanzada</li>
+                        </ul>
+                        <div class="paquete-cta">
+                            <button onclick="openModalWithPackage('Producción Completa', 'Q.9,600/mes')" class="btn-paquete full">Seleccionar paquete</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMPARATIVA -->
+    <section class="section" id="comparativa">
+        <div class="container">
+            <div class="section-title">
+                <h2>Comparativa rápida</h2>
+            </div>
+
+            <table class="comparativa-table">
+                <thead>
+                    <tr>
+                        <th>Servicio incluido</th>
+                        <th>Impulso Digital</th>
+                        <th>Social Pro ⭐</th>
+                        <th>Brand Full</th>
+                        <th>Marketing Activo</th>
+                        <th>Producción Completa</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Estrategia Digital Básica</td>
+                        <td class="check">✔</td>
+                        <td class="check">✔</td>
+                        <td class="check">✔</td>
+                        <td class="check">✔</td>
+                        <td class="check">✔</td>
+                    </tr>
+                    <tr>
+                        <td>Gestión Redes Sociales</td>
+                        <td class="uncheck">—</td>
+                        <td class="check">✔</td>
+                        <td class="check">✔</td>
+                        <td class="check">✔</td>
+                        <td class="check">✔</td>
+                    </tr>
+                    <tr>
+                        <td>Funnel Comercial + iA</td>
+                        <td class="uncheck">—</td>
+                        <td class="uncheck">—</td>
+                        <td class="check">✔</td>
+                        <td class="check">✔</td>
+                        <td class="check">✔</td>
+                    </tr>                    
+                    <tr>
+                        <td>Agente Dedicado</td>
+                        <td class="uncheck">—</td>
+                        <td class="uncheck">—</td>
+                        <td class="uncheck">—</td>
+                        <td class="check">✔</td>
+                        <td class="check">✔</td>
+                    </tr>
+                     <tr>
+                        <td>Reportes General de META</td>
+                        <td class="check">✔</td>
+                        <td class="check">✔</td>
+                        <td class="check">✔</td>
+                        <td class="uncheck">—</td>
+                        <td class="uncheck">—</td>
+                    </tr>
+                    <tr>
+                        <td>Reportes Comerciales Avanzados</td>
+                        <td class="uncheck">—</td>
+                        <td class="uncheck">—</td>
+                        <td class="uncheck">—</td>
+                        <td class="check">✔</td>
+                        <td class="check">✔</td>
+                    </tr>
+                    <tr>
+                        <td>Producción de Video Pro</td>
+                        <td class="uncheck">—</td>
+                        <td class="uncheck">—</td>
+                        <td class="uncheck">—</td>
+                        <td class="uncheck">—</td>
+                        <td class="check">✔</td>
+                    </tr>
+                    <tr style="background: var(--negro); color: white; font-weight: 600;">
+                        <td style="color: white;">INVERSIÓN MENSUAL</td>
+                        <td style="text-align: center; color: var(--amarillo);">Q. 2,400</td>
+                        <td style="text-align: center; color: var(--rojo);">Q. 3,600</td>
+                        <td style="text-align: center; color: var(--amarillo);">Q. 4,800</td>
+                        <td style="text-align: center; color: var(--amarillo);">Q. 5,600</td>
+                        <td style="text-align: center; color: var(--amarillo);">Q. 9,600</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- MODAL DE CONTACTO -->
+    <div id="contactModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Agendar reunión de diagnóstico</h2>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-success" id="successMessage">
+                    <div class="success-message">✓ ¡Solicitud enviada exitosamente!</div>
+                    <div class="success-detail">Recibirás un email de confirmación en unos momentos. Nos pondremos en contacto pronto.</div>
+                </div>
+
+                <form id="contactForm" onsubmit="handleSubmit(event)">
+                    <div class="form-group">
+                        <label for="nombre">Nombre completo *</label>
+                        <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+                        <div class="form-error" id="nombreError">Por favor ingresa tu nombre</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="empresa">Empresa/Negocio *</label>
+                        <input type="text" id="empresa" name="empresa" placeholder="Nombre de la empresa" required>
+                        <div class="form-error" id="empresaError">Por favor ingresa el nombre de tu empresa</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Correo electrónico *</label>
+                        <input type="email" id="email" name="email" placeholder="tu@email.com" required>
+                        <div class="form-error" id="emailError">Por favor ingresa un email válido</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="telefono">Teléfono</label>
+                        <input type="tel" id="telefono" name="telefono" placeholder="+502 1234 5678">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sector">Sector / Industria *</label>
+                        <select id="sector" name="sector" required>
+                            <option value="">Selecciona una opción</option>
+                            <option value="Educación">Educación</option>
+                            <option value="Salud">Salud / Clínicas</option>
+                            <option value="Comercio">Comercio / Retail</option>
+                            <option value="Servicios">Servicios profesionales</option>
+                            <option value="Tecnología">Tecnología</option>
+                            <option value="Otro">Otro</option>
+                        </select>
+                        <div class="form-error" id="sectorError">Por favor selecciona un sector</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="paquete">¿Qué paquete te interesa? *</label>
+                        <select id="paquete" name="paquete" required>
+                            <option value="">Selecciona una opción</option>
+                            <option value="Impulso Digital|Q.2,400/mes">Impulso Digital (Q.2,400/mes)</option>
+                            <option value="Social Pro|Q.3,600/mes">Social Pro (Q.3,600/mes) ⭐ MÁS POPULAR</option>
+                            <option value="Brand Full|Q.4,800/mes">Brand Full (Q.4,800/mes)</option>
+                            <option value="Marketing Activo|Q.5,600/mes">Marketing Activo (Q.5,600/mes)</option>
+                            <option value="Producción Completa|Q.9,600/mes">Producción Completa (Q.9,600/mes)</option>
+                            <option value="No estoy seguro|Consulta">No estoy seguro</option>
+                        </select>
+                        <div class="paquete-selected-indicator" id="paqueteIndicator">
+                            ✓ Paquete seleccionado: <span id="paqueteSelected"></span>
+                        </div>
+                        <div class="form-error" id="paqueteError">Por favor selecciona un paquete</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mensaje">Cuéntanos sobre tu negocio (opcional)</label>
+                        <textarea id="mensaje" name="mensaje" placeholder="¿Cuál es tu principal objetivo con este servicio?"></textarea>
+                    </div>
+
+                    <div class="form-loading" id="formLoading">
+                        <div class="spinner"></div>
+                        <p>Enviando solicitud...</p>
+                    </div>
+
+                    <button type="submit" class="form-submit" id="submitBtn">Agendar reunión</button>
+                </form>
+
+                <p style="font-size: 11px; color: var(--gris-p); margin-top: 16px; text-align: center;">
+                    También puedes contactarnos directamente:<br>
+                    <a href="tel:+50246945694" style="color: var(--azul); font-weight: 600;">+502 4694-5694</a> (WhatsApp) | 
+                    <a href="mailto:mileniotres.producciones@gmail.com" style="color: var(--azul); font-weight: 600;">Email</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p><strong>MilenioTres Producciones®</strong> | <strong>UKO5®</strong> Laboratorio Creativo</p>
+            <div class="footer-divider">
+                <p>
+                    <a href="mailto:mileniotres.producciones@gmail.com">mileniotres.producciones@gmail.com</a><br>
+                    <a href="tel:+50246945694">+502 4694-5694</a> (WhatsApp)<br>
+                    Guatemala, 2026
+                </p>
+            </div>
+            <p style="font-size: 11px; color: var(--gris-m);">
+                UKO5® · MilenioTres Producciones® · uliojkeyos®<br>
+                Todos los derechos reservados © 2026
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // ════════════════════════════════════════════════════════════════
+        // CONFIGURACIÓN EMAILJS — CRÍTICA
+        // ════════════════════════════════════════════════════════════════
+        // 
+        // 1. Ve a: https://www.emailjs.com
+        // 2. Registrate con: mileniotres.producciones@gmail.com
+        // 3. Crea un servicio (Gmail)
+        // 4. Crea 2 templates:
+        //    - Template 1: Email al usuario (agradecimiento + detalles)
+        //    - Template 2: Email al propietario (nuevas solicitudes)
+        // 5. Copia tus IDs aquí abajo:
+        
+        const EMAILJS_SERVICE_ID = "service_2jgda6v"; // REEMPLAZAR
+        const EMAILJS_TEMPLATE_USER = "template_oe8jfll"; // Email al cliente
+        const EMAILJS_TEMPLATE_OWNER = "template_2vsg3qf"; // Email al propietario
+        const EMAILJS_PUBLIC_KEY = "6znRWHCQ9jYym5xbF"; // REEMPLAZAR
+
+        emailjs.init(EMAILJS_PUBLIC_KEY);
+
+        // ════════════════════════════════════════════════════════════════
+        // FUNCIONES MODAL
+        // ════════════════════════════════════════════════════════════════
+
+        function openModal() {
+            document.getElementById("contactModal").classList.add("active");
+            document.body.style.overflow = "hidden";
+            resetForm();
+        }
+
+        function openModalWithPackage(packageName, packagePrice) {
+            openModal();
+            setTimeout(() => {
+                const selectElement = document.getElementById("paquete");
+                const value = `${packageName}|${packagePrice}`;
+                selectElement.value = value;
+                
+                // Agregar estilos visuales
+                selectElement.classList.add("preselected");
+                
+                // Mostrar indicador
+                document.getElementById("paqueteIndicator").classList.add("active");
+                document.getElementById("paqueteSelected").textContent = `${packageName} (${packagePrice})`;
+                
+                // Limpiar error si lo hay
+                clearError("paquete");
+            }, 100);
+        }
+
+        function closeModal() {
+            document.getElementById("contactModal").classList.remove("active");
+            document.body.style.overflow = "auto";
+        }
+
+        // Cerrar modal al presionar ESC
+        document.addEventListener("keydown", function(event) {
+            if (event.key === "Escape") {
+                closeModal();
+            }
+        });
+
+        // Cerrar modal al hacer click fuera
+        window.addEventListener("click", function(event) {
+            const modal = document.getElementById("contactModal");
+            if (event.target === modal) {
+                closeModal();
+            }
+        });
+
+        // ════════════════════════════════════════════════════════════════
+        // VALIDACIÓN DE FORMULARIO
+        // ════════════════════════════════════════════════════════════════
+
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+
+        function validateForm() {
+            let isValid = true;
+
+            // Nombre
+            const nombre = document.getElementById("nombre").value.trim();
+            if (!nombre) {
+                showError("nombre", "Por favor ingresa tu nombre");
+                isValid = false;
+            } else {
+                clearError("nombre");
+            }
+
+            // Empresa
+            const empresa = document.getElementById("empresa").value.trim();
+            if (!empresa) {
+                showError("empresa", "Por favor ingresa el nombre de tu empresa");
+                isValid = false;
+            } else {
+                clearError("empresa");
+            }
+
+            // Email
+            const email = document.getElementById("email").value.trim();
+            if (!email || !validateEmail(email)) {
+                showError("email", "Por favor ingresa un email válido");
+                isValid = false;
+            } else {
+                clearError("email");
+            }
+
+            // Sector
+            const sector = document.getElementById("sector").value;
+            if (!sector) {
+                showError("sector", "Por favor selecciona un sector");
+                isValid = false;
+            } else {
+                clearError("sector");
+            }
+
+            // Paquete
+            const paquete = document.getElementById("paquete").value;
+            if (!paquete) {
+                showError("paquete", "Por favor selecciona un paquete");
+                isValid = false;
+            } else {
+                clearError("paquete");
+            }
+
+            return isValid;
+        }
+
+        function showError(fieldId, message) {
+            const field = document.getElementById(fieldId);
+            const errorElement = document.getElementById(fieldId + "Error");
+            field.classList.add("error");
+            errorElement.classList.add("active");
+        }
+
+        function clearError(fieldId) {
+            const field = document.getElementById(fieldId);
+            const errorElement = document.getElementById(fieldId + "Error");
+            field.classList.remove("error");
+            errorElement.classList.remove("active");
+        }
+
+        // ════════════════════════════════════════════════════════════════
+        // ENVÍO DEL FORMULARIO CON EMAILJS
+        // ════════════════════════════════════════════════════════════════
+
+        function handleSubmit(event) {
+            event.preventDefault();
+
+            if (!validateForm()) {
+                return;
+            }
+
+            // Obtener datos del formulario
+            const nombre = document.getElementById("nombre").value.trim();
+            const empresa = document.getElementById("empresa").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const telefono = document.getElementById("telefono").value.trim() || "No proporcionado";
+            const sector = document.getElementById("sector").value;
+            const paqueteValue = document.getElementById("paquete").value;
+            const [paquete, precio] = paqueteValue.split("|");
+            const mensaje = document.getElementById("mensaje").value.trim();
+
+            // Mostrar loading
+            document.getElementById("formLoading").style.display = "block";
+            document.getElementById("submitBtn").disabled = true;
+
+            // Datos para los emails
+            const templateParams = {
+                to_email: email, // Para email al usuario
+                to_email_owner: "mileniotres.producciones@gmail.com", // Para email al propietario
+                cliente_nombre: nombre,
+                cliente_empresa: empresa,
+                cliente_email: email,
+                cliente_telefono: telefono,
+                cliente_sector: sector,
+                cliente_paquete: paquete,
+                cliente_precio: precio,
+                cliente_mensaje: mensaje || "Sin mensaje adicional",
+                fecha: new Date().toLocaleString("es-GT")
+            };
+
+            // Enviar emails (usuario + propietario)
+            Promise.all([
+                emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_USER, templateParams),
+                emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_OWNER, templateParams)
+            ])
+            .then(function(response) {
+                console.log("Emails enviados exitosamente", response);
+                
+                // Mostrar mensaje de éxito
+                document.getElementById("contactForm").style.display = "none";
+                document.getElementById("formLoading").style.display = "none";
+                document.getElementById("successMessage").classList.add("active");
+
+                // Cerrar modal después de 3 segundos
+                setTimeout(() => {
+                    closeModal();
+                    resetForm();
+                }, 3000);
+            })
+            .catch(function(error) {
+                console.error("Error al enviar emails:", error);
+                document.getElementById("formLoading").style.display = "none";
+                document.getElementById("submitBtn").disabled = false;
+                alert("Hubo un error al enviar tu solicitud. Por favor intenta nuevamente o contacta directamente a mileniotres.producciones@gmail.com");
+            });
+        }
+
+        function resetForm() {
+            document.getElementById("contactForm").style.display = "block";
+            document.getElementById("contactForm").reset();
+            document.getElementById("successMessage").classList.remove("active");
+            document.getElementById("formLoading").style.display = "none";
+            document.getElementById("submitBtn").disabled = false;
+            
+            // Limpiar errores
+            ["nombre", "empresa", "email", "sector", "paquete"].forEach(field => {
+                clearError(field);
+            });
+            
+            // Limpiar estilos de paquete pre-seleccionado
+            const paqueteSelect = document.getElementById("paquete");
+            paqueteSelect.classList.remove("preselected");
+            document.getElementById("paqueteIndicator").classList.remove("active");
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
+
+<!--
+╔════════════════════════════════════════════════════════════════════════════╗
+║                     CONFIGURACIÓN PASO A PASO - EMAILJS                    ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+⚠️ ESTO ES CRÍTICO — SIN ESTO EL FORMULARIO NO ENVIARÁ EMAILS
+
+1. REGISTRARSE EN EMAILJS
+   ═════════════════════════════════════════════════════════════════════════
+   
+   1. Ve a: https://www.emailjs.com/
+   2. Click "Sign Up Free"
+   3. Regístrate con: mileniotres.producciones@gmail.com
+   4. Confirma el email
+   5. Inicia sesión
+
+2. AGREGAR SERVICIO GMAIL
+   ═════════════════════════════════════════════════════════════════════════
+   
+   1. En el Dashboard → "Add Service"
+   2. Selecciona "Gmail"
+   3. Conecta tu cuenta Gmail (mileniotres.producciones@gmail.com)
+   4. Confirma los permisos
+   5. Copia el SERVICE_ID (ej: service_abc123def456)
+   6. Pégalo en el HTML donde dice: EMAILJS_SERVICE_ID = "service_xxxxxxx"
+
+3. CREAR TEMPLATE PARA USUARIO (Agradecimiento)
+   ═════════════════════════════════════════════════════════════════════════
+   
+   1. Dashboard → "Email Templates" → "Create New Template"
+   2. Nombre: "Agradecimiento Cliente"
+   3. Email recipient: {{to_email}}
+   4. Subject: 
+      ¡Gracias {{cliente_nombre}}! Tu solicitud ha sido recibida
+   
+   5. Content (HTML):
+   
+   <!DOCTYPE html>
+   <html>
+   <head>
+       <style>
+           body { font-family: Arial, sans-serif; color: #555; }
+           .container { max-width: 600px; margin: 0 auto; background: #f9f9f9; padding: 20px; border-radius: 8px; }
+           .header { background: linear-gradient(135deg, #0E1F8C 0%, #CC0000 100%); color: white; padding: 20px; text-align: center; border-radius: 8px; }
+           .content { padding: 20px; background: white; border-radius: 8px; margin: 20px 0; }
+           .section { margin: 16px 0; }
+           .section-title { font-weight: bold; color: #0E1F8C; margin-bottom: 8px; }
+           .detail { padding: 10px; background: #f0f4ff; border-left: 4px solid #0E1F8C; margin: 8px 0; }
+           .footer { text-align: center; color: #888; font-size: 12px; padding-top: 20px; border-top: 1px solid #ddd; }
+       </style>
+   </head>
+   <body>
+       <div class="container">
+           <div class="header">
+               <h1>✓ Solicitud Recibida</h1>
+               <p>MilenioTres Producciones</p>
+           </div>
+           
+           <div class="content">
+               <p>¡Hola {{cliente_nombre}}!</p>
+               
+               <p>Gracias por tu interés en los servicios de MilenioTres Producciones. Hemos recibido tu solicitud de reunión de diagnóstico.</p>
+               
+               <div class="section">
+                   <div class="section-title">📋 Detalles de tu solicitud:</div>
+                   <div class="detail">
+                       <p><strong>Empresa:</strong> {{cliente_empresa}}</p>
+                       <p><strong>Sector:</strong> {{cliente_sector}}</p>
+                       <p><strong>Paquete de interés:</strong> {{cliente_paquete}} ({{cliente_precio}})</p>
+                       <p><strong>Teléfono:</strong> {{cliente_telefono}}</p>
+                   </div>
+               </div>
+               
+               <div class="section">
+                   <div class="section-title">⏭️ ¿Qué sigue?</div>
+                   <p>Nos pondremos en contacto contigo en las próximas 24 horas para agendar una reunión de 30 minutos sin costo, donde analizaremos tu presencia digital actual y te recomendaremos la mejor solución.</p>
+               </div>
+               
+               <div class="section">
+                   <div class="section-title">📞 Contacto directo</div>
+                   <p>Si prefieres contactarnos antes:</p>
+                   <p>
+                       <strong>WhatsApp:</strong> +502 4694-5694<br>
+                       <strong>Email:</strong> mileniotres.producciones@gmail.com
+                   </p>
+               </div>
+               
+               <div class="footer">
+                   <p>© 2026 MilenioTres Producciones® | UKO5® Laboratorio Creativo | Guatemala</p>
+               </div>
+           </div>
+       </div>
+   </body>
+   </html>
+   
+   6. Copia el TEMPLATE_ID (ej: template_abc123)
+   7. Pégalo donde dice: EMAILJS_TEMPLATE_USER = "template_xxxxxxx"
+
+4. CREAR TEMPLATE PARA PROPIETARIO (Nuevas solicitudes)
+   ═════════════════════════════════════════════════════════════════════════
+   
+   1. Dashboard → "Email Templates" → "Create New Template"
+   2. Nombre: "Nueva Solicitud - Admin"
+   3. Email recipient: {{to_email_owner}}
+   4. Subject: 
+      ⭐ NUEVA SOLICITUD: {{cliente_empresa}} - {{cliente_paquete}}
+   
+   5. Content (HTML):
+   
+   <!DOCTYPE html>
+   <html>
+   <head>
+       <style>
+           body { font-family: Arial, sans-serif; color: #333; }
+           .container { max-width: 600px; margin: 0 auto; background: #f9f9f9; padding: 20px; }
+           .header { background: #0E1F8C; color: white; padding: 16px; border-radius: 6px; margin-bottom: 20px; }
+           .section { background: white; padding: 16px; border-radius: 6px; margin: 12px 0; border-left: 4px solid #F2B800; }
+           .label { font-weight: bold; color: #0E1F8C; }
+           .value { color: #555; }
+           .timestamp { text-align: right; font-size: 12px; color: #888; margin-top: 20px; }
+       </style>
+   </head>
+   <body>
+       <div class="container">
+           <div class="header">
+               <h2>⭐ NUEVA SOLICITUD DE REUNIÓN</h2>
+               <p>{{cliente_empresa}} - {{cliente_paquete}}</p>
+           </div>
+           
+           <div class="section">
+               <p><span class="label">Cliente:</span> <span class="value">{{cliente_nombre}}</span></p>
+               <p><span class="label">Empresa:</span> <span class="value">{{cliente_empresa}}</span></p>
+               <p><span class="label">Email:</span> <span class="value">{{cliente_email}}</span></p>
+               <p><span class="label">Teléfono:</span> <span class="value">{{cliente_telefono}}</span></p>
+           </div>
+           
+           <div class="section">
+               <p><span class="label">Sector:</span> <span class="value">{{cliente_sector}}</span></p>
+               <p><span class="label">Paquete de interés:</span> <span class="value">{{cliente_paquete}} ({{cliente_precio}})</span></p>
+           </div>
+           
+           <div class="section">
+               <p><span class="label">Mensaje del cliente:</span></p>
+               <p class="value">{{cliente_mensaje}}</p>
+           </div>
+           
+           <div class="timestamp">
+               <p>Recibido: {{fecha}}</p>
+           </div>
+       </div>
+   </body>
+   </html>
+   
+   6. Copia el TEMPLATE_ID (ej: template_xyz789)
+   7. Pégalo donde dice: EMAILJS_TEMPLATE_OWNER = "template_xxxxxxx"
+
+5. OBTENER PUBLIC KEY
+   ═════════════════════════════════════════════════════════════════════════
+   
+   1. Dashboard → Account (esquina superior derecha)
+   2. Copia el "Public Key" (ej: abc123def456ghi)
+   3. Pégalo donde dice: EMAILJS_PUBLIC_KEY = "xxxxxxxxxxxxxxx"
+
+6. TESTING
+   ═════════════════════════════════════════════════════════════════════════
+   
+   1. Guarda el archivo HTML actualizado
+   2. Abre en navegador
+   3. Click en "Agendar reunión"
+   4. Llena el formulario
+   5. Click "Agendar reunión"
+   6. Revisa tu email (cliente + propietario)
+   
+   ✅ Si reciben ambos emails → ¡FUNCIONA!
+   ❌ Si no llega → Revisa la consola (F12) para errores
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                          CARACTERÍSTICAS DEL SISTEMA                       ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+✅ MODAL/POPUP
+   ✓ Abre al hacer click en cualquier CTA
+   ✓ Se cierra con X, ESC, o click fuera
+   ✓ Animaciones suaves
+   ✓ Responsive en mobile
+
+✅ VALIDACIÓN
+   ✓ Valida campos requeridos
+   ✓ Valida formato de email
+   ✓ Muestra errores claramente
+   ✓ Previene envío sin validar
+
+✅ FORMULARIO INTELIGENTE
+   ✓ Pre-llena el paquete si haces click desde una tarjeta
+   ✓ Almacena los detalles en variables
+   ✓ Envía datos estructurados
+
+✅ EMAILS AUTOMATIZADOS
+   ✓ Email al cliente: Agradecimiento + detalles de solicitud + próximos pasos
+   ✓ Email al propietario: Todos los datos + timestamp + paquete seleccionado
+   ✓ HTML personalizado, no texto plano
+
+✅ UX/ERGONOMÍA
+   ✓ Loading spinner durante envío
+   ✓ Mensaje de éxito con cierre automático
+   ✓ Cierra modal automáticamente después de éxito
+   ✓ Reset del formulario después de envío
+
+═══════════════════════════════════════════════════════════════════════════════
+-->
